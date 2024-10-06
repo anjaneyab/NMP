@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  <script src="{% static 'js/jquery/jquery-2.2.4.min.js' %}"></script>
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+
+</head>
+<body>
+<div class="text-center">
+  <h1>My First Bootstrap Page</h1>
+  <p>Resize this responsive page to see the effect!</p>
+</div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-sm-1">
+      <h3>Column 1</h3>
+      <p>Lorem ipsum dolor..</p>
+    </div>
+    <div class="col-sm-1">
+      <h3>Column 2</h3>
+      <p>Lorem ipsum dolor..</p>
+    </div>
+    <div class="col-sm-1">
+      <h3>Column 3</h3>
+      <p>Lorem ipsum dolor..</p>
+    </div>
+  </div>
+</div>
+<div class = "conatiner">
+  <form method="post" action="{% url 'vegetables' %}">
+    {% csrf_token %}
+
+    {% for item in data %}
+
+    {{form.last_active}}
+    <input type="hidden" value="{{item.name}}" name="crop">
+    <img src="/media/{{item.image_path}} " height="50px",width="50px" />
+    {{item.name}}
+    <input type="text" value="" name="acre">
+    {{form.cdate}}
+<!--    <input type="text" name="cdate">-->
+    <input type="text" name="hdate">
+    <input type="text" name="brand">
+    {% endfor %}
+
+    <button type="submit">save info</button>
+  </form>
+
+{% if vd %}
+  {% for i in vd %}
+  <img src="/media/{{i.name.image_path}}" height="50px",width="50px" />
+
+  {{i.name}} {{i.user.first_name}} {{i.user.Village}}
+  {{i.user.mobile_number}} {{i.user.district}} {{i.post_date}}
+  {% endfor %}
+
+  {% endif %}
+</div>
+
+</body>
+</html>
