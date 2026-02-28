@@ -9,7 +9,7 @@ class Category(models.Model):
     name = models.CharField(max_length=100)
 
     def __str__(self):
-        return self.name
+        return str(self.name)
 
 class Crops(models.Model):
     name = models.CharField(max_length=100)
@@ -18,31 +18,27 @@ class Crops(models.Model):
     status = models.CharField(max_length=2,choices=(("1",'Active'),("2",'Inactive')),default=1)
 
     def __str__(self):
-        return self.name
+        return str(self.name)
+class Crop_apmc_rate(models.Model):
+    title = models.CharField(max_length=255)
+    crop = models.ForeignKey(Crops,on_delete=models.CASCADE, default="")
+    url = models.CharField(max_length=1000, default='')
 
-class Vegetables(models.Model):
+    def __str__(self):
+        return str(self.title)
+
+class Veg_Horti(models.Model):
     # name = models.CharField(max_length=100)
     name = models.ForeignKey(Crops,on_delete=models.CASCADE)
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE)
     acre = models.FloatField()
-    cultivated_date = models.CharField(max_length=255)
-    harvest_date = models.CharField(max_length=255)
-    brand = models.CharField(max_length=255)
+    organic = models.BooleanField(default=False, blank=True,null=True)
     post_date = models.CharField(max_length=255)
 
     def __str__(self):
         return str(self.name)
 
-class Horticulture(models.Model):
-    name = models.ForeignKey(Crops,on_delete=models.CASCADE,default='')
-    user = models.ForeignKey(CustomUser,on_delete=models.CASCADE,default='')
-    acre = models.FloatField()
-    cultivated_date = models.CharField(max_length=255)
-    brand = models.CharField(max_length=255)
-    post_date = models.CharField(max_length=255)
 
-    def __str__(self):
-        return self.name
 
 class Animal(models.Model):
     name = models.ForeignKey(Crops,on_delete=models.CASCADE,default='')
@@ -50,7 +46,7 @@ class Animal(models.Model):
     post_date = models.CharField(max_length=255)
 
     def __str__(self):
-        return self.name
+        return str(self.name)
 
 
 class Nursery(models.Model):
@@ -59,34 +55,40 @@ class Nursery(models.Model):
     post_date = models.CharField(max_length=255)
 
     def __str__(self):
-        return self.name, self.fname
-
-class Audit(models.Model):
-    investment_amount = models.FloatField()
-    invested_amount = models.FloatField()
-    profit_amount = models.FloatField()
-    post_date = models.CharField(max_length=100)
-    user = models.ForeignKey(CustomUser,on_delete=models.CASCADE,default='')
-    investing_for = models.CharField(max_length=255)
-
-    def __str__(self):
-        return self.user
+        return str(self.name)
 
 
-# Creating the Expense model to store the expense details like project, title, amount, category
-class Expense(models.Model):
-    # Defining the fields of the Expense model
-    project = models.ForeignKey(Vegetables, on_delete=models.CASCADE, related_name='expenses')
-    title = models.CharField(max_length=100)
-    amount = models.DecimalField(max_digits=8, decimal_places=2)
+class Gobbar(models.Model):
+    name = models.ForeignKey(Crops, on_delete=models.CASCADE, default='')
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, default='')
     post_date = models.CharField(max_length=255)
 
-    # Defining the Meta class to order the expenses by amount
-    class Meta:
-        ordering = ('-amount',)
+    def __str__(self):
+        return str(self.name)
+
+class Demands_category(models.Model):
+    name = models.CharField(max_length=100)
+    unit = models.CharField(max_length=10, default='')
 
     def __str__(self):
-        return self.title
+        return str(self.name)
+
+class Demands(models.Model):
+    name = models.CharField(max_length=100)
+    category = models.ForeignKey(Demands_category,on_delete=models.CASCADE,default="")
+
+    def __str__(self):
+        return str(self.name)
+
+class Demands_post(models.Model):
+    name = models.ForeignKey(Demands, on_delete=models.CASCADE, default='')
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, default='')
+    qty = models.CharField(max_length=255)
+    post_date = models.CharField(max_length=255)
+
+    def __str__(self):
+        return str(self.name)
+
 
 
 

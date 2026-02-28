@@ -19,25 +19,26 @@
 <div class="d-flex flex-column w-100 justify-content-center align-items-center">
     <div class="mb-2">
         <center>
-            <img src="{% static 'img/core-img/logo.png' %}" alt="System Logo" class="bg-gradient-light rounded-circle border-light border-2" id="logo-img">
+            <img src="{% static 'img/core-img/logo1.jpg' %}" alt="Namma Portal" class="bg-gradient-light rounded-circle border-light border-2" id="logo-img">
         </center>
     </div>
     <h3 class="fw-bolder text-center mb-3">{{ system_name }}</h3>
     <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
         <div class="card card-default rounded-0 shadow">
             <div class="card-header">
-                <h4 class="card-title"><b>Login</b></h4>
+                <h5 class="card-title"><b>Login</b><a href="{% url 'namma_app:registration' %}" style="float:right;">
+                         New User?&nbsp;&nbsp;<button class="btn btn-sm rounded-0 btn-primary">Register</button></a></h5>
             </div>
             <div class="card-body">
                 <div class="container-fluid">
                     <form id="login-user">
                         {% csrf_token %}
                         <div class="form-group mb-3">
-                            <label for="username" class="control-label">Username</label>
+                            <label for="username" class="control-label">Mobile No.</label>
                             <input type="text" class="form-control rounded-0" autofocus name="username" id="username" required="required">
                         </div>
                         <div class="form-group mb-3">
-                            <label for="password" class="control-label">Password</label>
+                            <label for="password" class="control-label">Your name</label>
                             <input type="password" class="form-control rounded-0" name="password" id="password" required="required">
                         </div>
                         <div class="form-group mb-3">
@@ -45,12 +46,14 @@
                                 <div class="col-md-4">
                                     {% comment %} <a href="javascript:void(0)" id="find_result">View Student Results</a> {% endcomment %}
                                 </div>
+
                                 <button class="btn btn-sm rounded-0 btn-primary">
                                         Login
                                     </button>
                             </div>
                         </div>
                     </form>
+
                 </div>
             </div>
         </div>

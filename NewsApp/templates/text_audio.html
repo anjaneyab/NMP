@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text to Speech</title>
+</head>
+<body>
+    <h1>Enter Text to Generate Audio</h1>
+
+    <form method="post" action="">
+        {% csrf_token %}
+        <textarea name="text" rows="10" cols="80" placeholder="Enter text here..."></textarea>
+        <br><br>
+        <button type="submit">Generate Audio</button>
+    </form>
+
+    <br>
+    <a href="{% url 'list_audio' %}">View Generated Audio</a>
+</body>
+</html>

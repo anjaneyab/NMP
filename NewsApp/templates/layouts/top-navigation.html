@@ -8,7 +8,8 @@
                 <nav class="classy-navbar justify-content-between" id="newsboxNav">
 
                     <!-- Nav brand -->
-                    <a href="index.html" class="nav-brand"><img src="{% static 'img/core-img/logo1.jpg' %}" alt="Namma Portal"></a>
+                    <a href="{%url 'home-page'%}">
+            <img src="{% static 'img/core-img/logo1.jpg' %}" alt="Namma Portal" class="bg-gradient-light" id="logo-img" height="50px;"></a>
 
                     <!-- Navbar Toggler -->
                     <div class="classy-navbar-toggler">
@@ -34,10 +35,12 @@
                                 <li><a href="{% url 'login-page' %}">Login</a></li>
                                 {% else %}
                                 <li>
-                                    <a href="#">Howdy, {{user.username}}</a>
+                                    <a href="#">Hi, {{user.username}}</a>
                                     <ul class="dropdown">
                                         <li><a href="{% url 'profile-page' %}">Profile</a></li>
+                                        {% if user.is_superuser %}
                                         <li><a href="{% url 'new-post' %}">New Post</a></li>
+                                        {% endif %}
                                         <li><a href="{% url 'all-posts' %}">All Posts</a></li>
                                         <li><a href="{% url 'logout' %}">Logout</a></li>
                                     </ul>

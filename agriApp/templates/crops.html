@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Grid</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        /* Styles for circular icons and grid */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0px;
+        }
+        .profile {
+            margin: 15px;
+            text-align: center;
+        }
+        .profile a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4CAF50;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .profile img:hover {
+            transform: scale(1.1);
+            border-color: #2196F3;
+        }
+        .profile-name {
+            margin-top: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    {% for profile in crops %}
+    <div class="profile">
+        <a href="#">
+            <img src="/media/{{profile.image_path}} " height="50px",width="50px" />
+
+            <div class="profile-name">{{ profile.name }}</div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

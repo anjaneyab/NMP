@@ -27,6 +27,8 @@ class Post(models.Model):
     meta_keywords = models.TextField()
     date_created = models.DateTimeField(default=timezone.now)
     date_updated = models.DateTimeField(auto_now = True)
+    views_count = models.PositiveIntegerField(default=0)
+    district = models.CharField(max_length=100,default='')
 
     def __str__(self):
         return f"{self.title} - {self.user.mobile_number}"

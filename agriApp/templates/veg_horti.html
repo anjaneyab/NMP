@@ -1,0 +1,117 @@
+{% extends 'layouts/farm_base.html' %}
+{% block title %}Farmer Dostikisan{% endblock %}
+
+{% block content %}
+
+    <div class="col-md-6 col-sm-12 content container-fluid">
+        <!-- Crop Details Section -->
+
+                <table width="100%">
+
+     {% if horticulture %}
+
+    {% for item in data %}
+ <form method="post" action="{% url 'agriApp:vegetables' %}">
+
+    {% csrf_token %}
+                         <input type="hidden" value="{{item.name}}" name="crop">
+
+          <!-- Crop Details Section -->
+
+                     <tr>
+                         <td><img src="/media/{{item.image_path}}" width="100px;" height="60px;">{{item.name}}</td>
+                         <td><input type="text" value="" name="acre" style="width: 20px;" placeholder="Enter Acre"></td>
+                         <td>Organic/ ಸಾವಯವ ಪದ್ಧತಿ?<br><label><input type="radio" value="True" name="choice">Yes</label>
+                                <label><input type="radio" value="False" name="choice">No</label></td>
+                         <td><button type="submit">save</button></td>
+
+                     </tr>
+
+
+</form>
+                     {% endfor %}
+{% endif %}
+
+     {% if N_data %}
+                     <tr><td colspan="3">ನೀವು ಯಾವುದನ್ನೂ ಮಾರಲು ಬಯಸುತ್ತೀರಾ ಅದರ ಬಾಕ್ಸ್ ಮೇಲೆ ಕ್ಲಿಕ್ & ಸೇವ್ ಮಾಡಿ</td></tr>
+     {% for item in N_data %}
+ <form method="post" action="{% url 'agriApp:post_nursery' %}">
+    {% csrf_token %}
+                         <input type="hidden" value="{{item.name}}" name="crop">
+
+                        <tr>
+                            <td><img src="/media/{{item.image_path}}" width="100px;" height="60px;"><br>{{item.name}}</td>
+                            <td> <input type="checkbox" name="ndata" required></td>
+
+
+
+                            <td width="100%">  <button type="submit">save</button></td>
+                        </tr>
+</form>
+                     {% endfor %}
+
+     {% endif %}
+
+     {% if G_data %}
+                    <tr><td colspan="3">ನೀವು ಯಾವುದನ್ನೂ ಮಾರಲು ಬಯಸುತ್ತೀರಾ ಅದರ ಬಾಕ್ಸ್ ಮೇಲೆ ಕ್ಲಿಕ್ & ಸೇವ್ ಮಾಡಿ</td></tr>
+     {% for item in G_data %}
+ <form method="post" action="{% url 'agriApp:post_fertilizer' %}">
+    {% csrf_token %}
+                         <input type="hidden" value="{{item.name}}" name="crop">
+
+                        <tr>
+                            <td><img src="/media/{{item.image_path}}" width="100px;" height="60px;"><br>{{item.name}}</td>
+                            <td> <input type="checkbox" name="ndata" required></td>
+
+                            <td width="100%">  <button type="submit">save</button></td>
+                        </tr>
+</form>
+                     {% endfor %}
+
+     {% endif %}
+
+       {% if A_data %}
+                     <tr><td colspan="3">ನೀವು ಯಾವುದನ್ನೂ ಮಾರಲು ಬಯಸುತ್ತೀರಾ ಅದರ ಬಾಕ್ಸ್ ಮೇಲೆ ಕ್ಲಿಕ್ & ಸೇವ್ ಮಾಡಿ</td></tr>
+     {% for item in A_data %}
+ <form method="post" action="{% url 'agriApp:post_animal' %}">
+    {% csrf_token %}
+                         <input type="hidden" value="{{item.name}}" name="crop">
+
+                        <tr>
+                            <td><img src="/media/{{item.image_path}}" width="100px;" height="60px;"><br>{{item.name}}</td>
+                            <td> <input type="checkbox" name="ndata" required></td>
+
+
+
+                            <td width="100%">  <button type="submit">save</button></td>
+                        </tr>
+</form>
+                     {% endfor %}
+     {% endif %}
+
+
+    {% for item in data %}
+ <form method="post" action="{% url 'agriApp:vegetables' %}">
+    {% csrf_token %}
+                         <input type="hidden" value="{{item.name}}" name="crop">
+                        <tr>
+                            <td>
+                                    <img src="/media/{{item.image_path}}" width="100px;" height="60px;">{{item.name}}</td>
+                            <td><input type="text" value="" name="acre" style="width:50px;" placeholder="Acre" required/></td>
+                            <td>Organic / ಸಾವಯವ ಪದ್ಧತಿ?<br><label><input type="radio" value="True" name="choice">Yes</label>
+                                <label><input type="radio" value="False" name="choice">No</label></td>
+
+
+                            <td>  <button type="submit">save</button></td>
+                        </tr>
+</form>
+                     {% endfor %}
+
+
+                </table>
+            </div>
+
+
+
+
+{% endblock content %}

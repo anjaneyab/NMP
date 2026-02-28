@@ -21,7 +21,8 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('NewsApp.urls')),
-    path('agriApp/',include('agriApp.urls')),
-    path('namma/',include('namma_app.urls')),
+    path('agriApp/', include(('agriApp.urls','agriApp'), namespace='dashboard')),
+    # path('namma/',include('namma_app.urls')),
+    path('namma/', include(('namma_app.urls', 'namma_app'), namespace='namma_app')),
 
 ]

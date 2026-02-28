@@ -1,14 +1,46 @@
 {% extends 'layouts/base.html' %}{% load static %}
-{% block content %}
 
+
+{% block content %}
+<div class="container">
+    <a href="{% url 'agriApp:dashboard' %}">
+    <div class="icon-row">
+        <!-- Farmer Section -->
+        <div class="icon-card">
+<!--            <img src="" alt="ರೈತರ ವ">-->
+            <h5>ರೈತರ ವಿಭಾಗ</h5>
+        </div> </a>
+        <!-- Order Section -->
+    <a href="{% url 'agriApp:display_vegetables' %}">
+        <div class="icon-card">
+<!--            <img src="https://via.placeholder.com/50" alt="Order Icon">-->
+            <h5>Place Order</h5>
+        </div>
+    </a>
+        <!-- Public Request -->
+    <a href="{% url 'agriApp:post_demands' %}">
+        <div class="icon-card">
+<!--            <img src="https://via.placeholder.com/50" alt="Public Request Icon">-->
+            <h5>Public Request</h5>
+        </div>
+    </a>
+        <!-- Complaint -->
+<!--        <div class="icon-card">-->
+<!--            <img src="https://via.placeholder.com/50" alt="Complaint Icon">-->
+<!--            <h5>Complaint</h5>-->
+<!--        </div>-->
+        <!-- Add more cards if needed -->
+    </div>
+</div>
 <!-- ##### Intro News Area Start ##### -->
-<section class="intro-news-area section-padding-100-0 mb-70">
+<section class="intro-news-area section-padding-5-0 mb-70">
     <div class="container">
         <div class="row justify-content-center">
+         
             <!-- Intro News Tabs Area -->
             <div class="col-12 col-lg-8">
                 <div class="intro-news-tab">
-
+                 <a href="{% url 'agriApp:dashboard' %}"><li class="list-group-item">Farmer section</li></a>
                     <!-- Intro News Filter -->
                     <div class="intro-news-filter d-flex justify-content-between">
                         <h6>All the news</h6>

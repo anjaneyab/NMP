@@ -55,6 +55,7 @@ class savePost(forms.ModelForm):
     meta_keywords = forms.Textarea()
     banner_path = forms.ImageField(label="Banner Image")
     status = forms.CharField(max_length=2)
+    district = forms.CharField(max_length=250)
 
 
     class Meta():

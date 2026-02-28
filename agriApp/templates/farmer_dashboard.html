@@ -1,0 +1,190 @@
+{% extends 'layouts/farm_base.html' %}
+{% block title %}Farmer Dostikisan{% endblock %}
+
+{% block content %}
+<!-- Sidebar -->
+
+<!--    <div class="sidebar p-3">-->
+<!--        <h2 class="text-center">Farmer Dashboard</h2>-->
+<!--        <a href="#crop-details">View Crop Details</a>-->
+<!--        <a href="#market-prices">Market Prices</a>-->
+<!--        <a href="#add-crop">Enter Crop Details</a>-->
+<!--        <a href="#expenditure">Expenditure Tracker</a>-->
+<!--    </div>-->
+
+    <!-- Content Section -->
+<!--    <div class="content container-fluid">-->
+<!--        &lt;!&ndash; Crop Details Section &ndash;&gt;-->
+<!--        <a href="{% url 'krushimela'%}">-->
+<!--        <div id="crop-details" class="card">-->
+<!--            <div class="card-header bg-success text-white">-->
+<!--                Krushi Mela-->
+<!--            </div>-->
+<!--            <div class="card-body">-->
+<!--                <table class="table table-hover">-->
+<!--                    <tbody>-->
+<!--                     <tr>-->
+<!--                         <td>-->
+<!--                             <div class="profile">-->
+<!--                                 <img src="/media/images/km.jfif"/>-->
+<!--                             </div></td>-->
+<!--                         <td width="100%"><p>ರೈತರ ಆನ್ಲೈನ್ ಕೃಷಿ ಮೇಳ<p>-->
+<!--                    </tbody>-->
+<!--                </table>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        </a>-->
+
+
+<!--        <a href="{% url 'agriApp:vegetables' %}">-->
+<!--        <div id="crop-details" class="card">-->
+<!--            <div class="card-header bg-success text-white">-->
+<!--                ತರಕಾರಿ ಬೆಳೆಗಳ ವಿಭಾಗ/Organic Vegetables-->
+<!--            </div>-->
+<!--            <div class="card-body">-->
+<!--                <table class="table table-hover">-->
+<!--                    <tbody>-->
+<!--                     <tr>-->
+<!--                         <td>-->
+<!--                             <div class="profile">-->
+<!--                                 <img src="/media/images/veg.jpg"/>-->
+<!--                             </div></td>-->
+<!--                         <td width="100%"><p>ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ ನೋಂದಣಿ ಮಾಡಿ . ವಿವಿಧ ತರಹ ಸಾವಯವ ತರಕಾರಿ ಬೆಳೆಯುತ್ತಿರುವ ರೈತರು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಖರೀದಿದಾರರಿಗೆ ತಿಳಿಸಬಹುದು</p></td>-->
+<!--                     </tr>-->
+<!--                    </tbody>-->
+<!--                </table>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        </a>-->
+
+<!--           <a href="{% url 'agriApp:post_horticulture' %}">-->
+<!--        <div id="crop-details" class="card">-->
+<!--            <div class="card-header bg-success text-white">-->
+<!--                ತೋಟಗಾರಿಕೆ ಬೆಳೆಗಳ ವಿಭಾಗ/Horticulture-->
+<!--            </div>-->
+<!--            <div class="card-body">-->
+<!--                <table class="table table-hover">-->
+<!--                    <tbody>-->
+<!--                     <tr>-->
+<!--                         <td>-->
+<!--                             <div class="profile">-->
+<!--                                 <img src="/media/images/fruites.jpg"/>-->
+<!--                             </div></td>-->
+<!--                         <td width="100%"><p>ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ ನೋಂದಣಿ ಮಾಡಿ . ವಿವಿಧ ತರಹ ತೋಟಗಾರಿಕೆ ಬೆಳೆಯುತ್ತಿರುವ ರೈತರು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಖರೀದಿದಾರರಿಗೆ ತಿಳಿಸಬಹುದು</p></td>-->
+<!--                     </tr>-->
+<!--                    </tbody>-->
+<!--                </table>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        </a>-->
+
+<!--           <a href="{% url 'agriApp:post_nursery' %}">-->
+<!--        <div id="crop-details" class="card">-->
+<!--            <div class="card-header bg-success text-white">-->
+<!--                ನರ್ಸರಿ ಸಸಿಗಳ ವಿಭಾಗ/ Nursery plants-->
+<!--            </div>-->
+<!--            <div class="card-body">-->
+<!--                <table class="table table-hover">-->
+<!--                    <tbody>-->
+<!--                     <tr>-->
+<!--                         <td>-->
+<!--                             <div class="profile">-->
+<!--                                 <img src="/media/images/nursery1.jpg"/>-->
+<!--                             </div></td>-->
+<!--                         <td width="100%"><p>ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ ನೋಂದಣಿ ಮಾಡಿ . ನರ್ಸರಿ ಸಸಿಗಳನ್ನು ಮಾರಾಟ ಮಾಡುವರು ಇಲ್ಲಿ ನೊಂದಾಯಿಸಿ ರೈತರಿಗೆ ತಿಳಿಸಬಹುದು</p></td>-->
+<!--                     </tr>-->
+<!--                    </tbody>-->
+<!--                </table>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        </a>-->
+
+<!--              <a href="{% url 'agriApp:post_fertilizer' %}">-->
+<!--        <div id="crop-details" class="card">-->
+<!--            <div class="card-header bg-success text-white">-->
+<!--                ತಿಪ್ಪೆ, ಕುರಿ, ಏರಿಹುಳು ಗೊಬ್ಬರ ವಿಭಾಗ/ Manure Fertilizer-->
+<!--            </div>-->
+<!--            <div class="card-body">-->
+<!--                <table class="table table-hover">-->
+<!--                    <tbody>-->
+<!--                     <tr>-->
+<!--                         <td>-->
+<!--                             <div class="profile">-->
+<!--                                 <img src="/media/images/gobbar.jpg"/>-->
+<!--                             </div></td>-->
+<!--                         <td width="100%"><p>ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ ನೋಂದಣಿ ಮಾಡಿ . ತಿಪ್ಪೆ, ಕುರಿ, ಏರಿಹುಳು ಗೊಬ್ಬರ ಮಾರಾಟ ಮಾಡುವರು ರೈತರಿಗೆ ನಿಮ್ಮ ಮಾಹಿತಿ ತಿಳಿಸಿ</p></td>-->
+<!--                     </tr>-->
+<!--                    </tbody>-->
+<!--                </table>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        </a>-->
+
+<!--        <a href="{% url 'agriApp:post_animal' %}">-->
+<!--        <div id="crop-details" class="card">-->
+<!--            <div class="card-header bg-success text-white">-->
+<!--                ಮೇವು, ನಾಟಿ ಕೋಳಿ ಮಾರಾಟ ವಿಭಾಗ/ Farm-->
+<!--            </div>-->
+<!--            <div class="card-body">-->
+<!--                <table class="table table-hover">-->
+<!--                    <tbody>-->
+<!--                     <tr>-->
+<!--                         <td>-->
+<!--                             <div class="profile">-->
+<!--                                 <img src="/media/images/milk.jpg"/>-->
+<!--                             </div></td>-->
+<!--                         <td width="100%"><p>ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ ನೋಂದಣಿ ಮಾಡಿ . ಮೇವು, ಬೆಣ್ಣೆ, ಮೊಟ್ಟೆ, ನಾಟಿ ಕೋಳಿ ಮಾರಾಟ ಮಾಡುವ ರೈತರು ನಿಮ್ಮ ಮಾಹಿತಿಯನ್ನು ಖರೀದಿದಾರರಿಗೆ ತಿಳಿಸಬಹುದು</p></td>-->
+<!--                     </tr>-->
+<!--                    </tbody>-->
+<!--                </table>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        </a>-->
+
+<div id="register" class="card">
+            <div class="card-header bg-primary text-white">
+                ನಿಮ್ಮ ಮಾಹಿತಿ ನೋಂದಣಿ ಮಾಡಿ, ಖರೀದಿ ಮಾಡುವರು ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತಾರೆ /Register
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+<!--                    <a href="{% url 'agriApp:display_vegetables' %}"><li class="list-group-item">ತರಕಾರಿ ಬೆಳೆಗಳ ವಿಭಾಗ/ Vegetables</li></a>-->
+                    <a href="{% url 'agriApp:post_fertilizer' %}"><li class="list-group-item"> ತಿಪ್ಪೆ, ಕುರಿ, ಏರಿಹುಳು ಗೊಬ್ಬರ ಮಾರಾಟ ಮಾಡುವರು ನಿಮ್ಮ ಮಾಹಿತಿ ನೋಂದಣಿ ಮಾಡಿ ರೈತರಿಗೆ ತಿಳಿಸಿ/ Manure Fertilizer</li></a><br>
+                    <a href="{% url 'agriApp:post_animal' %}"><li class="list-group-item">ಮೇವು, ನಾಟಿ ಕೋಳಿ ಮಾರಾಟ ವಿಭಾಗ / Animal</li></a>
+                    <a href="{% url 'agriApp:post_nursery' %}"><li class="list-group-item">ನರ್ಸರಿ ಸಸಿಗಳನ್ನು ಮಾರಾಟ ಮಾಡುವರು ಇಲ್ಲಿ ನೊಂದಾಯಿಸಿ ರೈತರಿಗೆ ತಿಳಿಸಬಹುದು /Nursery</li></a>
+                    <a href="{% url 'agriApp:post_horticulture' %}"><li class="list-group-item">ತೋಟಗಾರಿಕೆ ಬೆಳೆಗಳ ವಿಭಾಗ/Organic Horticulture</li></a>
+                    <a href="{% url 'agriApp:post_demands' %}"><li class="list-group-item">ನಿಮಗೆ ಏನಾದರು ಬೇಕಾಗಿದ್ದರೆ ಇಲ್ಲಿ ನೋಂದಣಿ ಮಾಡಿ / Send demands</li></a>
+                    <br>
+                </ul>
+            </div>
+        </div>
+        <div id="registered" class="card">
+            <div class="card-header bg-primary text-white">
+                ಈಗಾಗಲೇ ನೋಂದಣಿ ಮಾಡಿರುವ ರೈತರ ಮಾಹಿತಿ /Already registered farmers
+            </div>
+            <div class="card-body">
+                <b>ನಿಮಗೆ ಏನಾದರು ಬೇಕಾಗಿದ್ದಲ್ಲಿ ಇಲ್ಲಿ ನೋಡಬಹುದು</b>
+                <ul class="list-group">
+                    <a href="{% url 'agriApp:display_fertilizer' %}"><li class="list-group-item">ತಿಪ್ಪೆ, ಕುರಿ, ಏರಿಹುಳು ಗೊಬ್ಬರ ಮಾರಾಟ ಮಾಡುವರು/ Manure Fertilizer</li></a>
+                    <a href="{% url 'agriApp:display_animal' %}"><li class="list-group-item">ಮೇವು, ನಾಟಿ ಕೋಳಿ ಮಾರಾಟ ಮಾಡುವರು / Animal</li></a>
+                    <a href="{% url 'agriApp:display_nursery' %}"><li class="list-group-item">ನರ್ಸರಿ ಸಸಿಗಳನ್ನು /Nursery</li></a>
+                    <a href="{% url 'agriApp:display_vegetables' %}"><li class="list-group-item">ತೋಟಗಾರಿಕೆ ಬೆಳೆಗಳ/ Vegetables</li></a>
+                    <a href="{% url 'agriApp:display_organic_vegetables' %}"><li class="list-group-item">ತೋಟಗಾರಿಕೆ ಬೆಳೆಗಳ/Organic Vegetables</li></a>
+
+
+
+<!--                    <a href="{% url 'agriApp:post_demands' %}"><li class="list-group-item">Send demands</li></a>-->
+                    <br>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Market Prices Section -->
+
+
+
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock content %}

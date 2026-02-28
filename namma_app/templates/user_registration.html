@@ -1,80 +1,93 @@
 {% load static %}
-<!DOCTYPE html>
 
-<html lang="en" xmlns="http://www.w3.org/1999/html">
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-      <script src="{% static 'js/jquery/jquery-2.2.4.min.js' %}"></script>
-  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
-    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        .registration-form {
+            margin: 20px auto; /* Center the form */
+            max-width: 600px; /* Set a max width */
+            padding: 20px; /* Add padding */
+            border: 2px solid #ddd; /* Add border */
+            border-radius: 10px; /* Rounded corners */
+            background-color: white; /* Light background */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
 
+        h4 {
+            text-align: center; /* Center the heading */
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
 
-
-
-
+        .form-check {
+            margin-top: 15px; /* Add spacing above checkbox */
+        }
+    </style>
 </head>
 <body>
-<br>
-<center><h4>User Registration </h4></center>
-<br>
-<form method="post" action="{% url 'registration' %}">
-    {% csrf_token %}
-  <div class="form-row">
-    <div class="col-md-4 mb-3">
-      <label for="validationDefault01">User name</label>
-      <input type="text" name="username" class="form-control" id="validationDefault01" placeholder="Your name"  required>
+<div class="container">
+    <div class="registration-form">
+        <h4>User Registration</h4>
+        <form method="post" action="{% url 'namma_app:registration' %}">
+            {% csrf_token %}
+            {% if error %}
+            <div class="alert alert-danger" role="alert">
+                Mobile number already registered!
+            </div>
+            {% endif %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="validationDefault01" class="form-label">User name</label>
+                    <input type="text" name="username" class="form-control rounded-0" id="validationDefault01" placeholder="Your name" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="validationDefault02" class="form-label">Mobile Number</label>
+                    <input type="text" name="mobilenumber" class="form-control rounded-0" id="validationDefault02" placeholder="Mobile number" required>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="states" class="form-label">District</label>
+                    <select name="states" id="states" class="form-control rounded-0" data-city-url="{% url 'namma_app:taluku' %}">
+                        <option value="">--Select District--</option>
+                        {% for item in district %}
+                        <option value="{{ item }}">{{ item }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="city" class="form-label">Taluku</label>
+                    <select name="city" id="city" class="form-control" data-loc-url="{% url 'namma_app:villages' %}"></select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="location" class="form-label">City</label>
+                    <select name="location" id="location" class="form-control"></select>
+                </div>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="invalidCheck2" required>
+                <label class="form-check-label" for="invalidCheck2">
+                    Agree to terms and conditions
+                </label>
+            </div>
+            <button class="btn btn-primary w-100 mt-3" type="submit">Submit Form</button>
+        </form>
     </div>
-    <div class="col-md-4 mb-3">
-      <label for="validationDefault02">Mobile Number</label>
-      <input type="text" name="mobilenumber" class="form-control" id="validationDefault02" placeholder="Mobile number"  required>
-    </div>
-
-
-  </div>
-  <div class="form-row">
-       <div class="col-md-3 mb-3">
-
-      <label for="validationDefault05">District</label>
-         <select name="states" id="states" class="form-control" data-city-url="{% url 'taluku' %}">
-
-
-          {% for item in district  %}
-         <option value="{{ item }}">{{item}}</option>
-<!--            <option value="{{ item }}">{{ item }}</option>-->
-            {% endfor %}
-           </select>
-<!--      <input type="text" class="form-control" id="validationDefault05" placeholder="District" required>-->
-    </div>
-          <div class="col-md-3 mb-3">
-      <label for="validationDefault04">Taluku</label>
-            <select name="city" id="city" class="form-control" data-loc-url="{% url 'villages' %}"></select>
-<!--      <input type="text" class="form-control" id="validationDefault04" placeholder="Taluku" required>-->
-    </div>
-    <div class="col-md-6 mb-3">
-      <label for="validationDefault03">City</label>
-      <select name="location" id="location" class="form-control"></select>
-<!--      <input type="text" class="form-control" id="validationDefault03" placeholder="City" required>-->
-    </div>
-
-
-  </div>
-  <div class="form-group">
-    <div class="form-check">
-      <input class="form-check-input" type="checkbox" value="" id="invalidCheck2" required>
-      <label class="form-check-label" for="invalidCheck2">
-        Agree to terms and conditions
-      </label>
-    </div>
-  </div>
-  <button class="btn btn-primary" type="submit">Submit form</button>
-</form>
-
-
+</div>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
-
 </html>
+
+
 
 <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
   <script>

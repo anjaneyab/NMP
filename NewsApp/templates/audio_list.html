@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio Files</title>
+</head>
+<body>
+    <h1>Generated Audio Files</h1>
+
+    {% if audio_files %}
+        <ul>
+            {% for file in audio_files %}
+                <li>
+                    <audio controls>
+                        <source src="/media/audio_files/{{ file }}" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <br>
+                    <a href="{% url 'download_audio' file %}">Download</a> |
+                    <a href="{% url 'delete_audio' file %}" onclick="return confirm('Are you sure you want to delete this file?');">Delete</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No audio files found.</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'text_to_speech' %}">Generate More Audio</a>
+</body>
+</html>

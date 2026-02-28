@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop APMC Rates</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            text-align: left;
+            padding: 8px;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        @media screen and (max-width: 600px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            th, td {
+                text-align: right;
+            }
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                display: inline-block;
+                width: 50%;
+                text-align: left;
+            }
+        }
+        .form-container {
+            margin-top: 20px;
+        }
+        input, select, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Crop APMC Rates</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Crop</th>
+                <th>URL</th>
+                <th>Button</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rows will be dynamically populated -->
+
+
+    <div class="form-container">
+
+        {% for item in data %}
+        <tr>
+        <form method="POST" action="{% url 'post_apmc_rates' %}">
+            {% csrf_token %}
+            <td>
+<!--            <input type="hidden" value="{{item.name}}" name="title">-->
+
+                <input type="text" id="title" value="{{item.title}}" name="title" required>  </td>
+         <td>
+             <input type="text" id="crop" value="{{item.crop}}" name="crop" required></td>
+
+            <td>
+                <input type="url" id="url" value="{{item.url}}" name="url" required></td>
+
+            <td><button type="submit">Save</button></td>
+        </form>
+        </tr>
+        {% endfor %}
+    </div>
+            </tbody>
+    </table>
+</body>
+</html>

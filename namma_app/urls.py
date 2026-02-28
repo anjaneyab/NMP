@@ -7,6 +7,7 @@ from django.views.generic.base import RedirectView
 from django.conf import settings
 from django.conf.urls.static import static
 
+
 urlpatterns = [
     path('districts/', views.load_district, name='districts'),
     path('taluku/', views.load_taluku, name='taluku'),

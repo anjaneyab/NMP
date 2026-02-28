@@ -1,6 +1,10 @@
+from django.contrib.auth import login
+from django.contrib.auth import authenticate, login
 from django.http import HttpResponse
 from django.shortcuts import render
 import pandas as pd
+from django.urls import reverse
+from django.shortcuts import redirect
 
 from namma_app.models import CustomUser
 
@@ -62,18 +66,28 @@ def registration(request):
         district = request.POST['states']
         taluku = request.POST['city']
         village = request.POST['location']
-        print("\n userinf:",name,mobile,district,taluku,village)
+        user = CustomUser.objects.filter(mobile_number=mobile).first()
+        if user:
+            distinct_values = df['District Name'].unique()
+            print("mobile already registered")
+            return render(request, 'user_registration.html', {'district': distinct_values,'error':'mobile already exists'})
+        print("\n userinfo:",name,mobile,district,taluku,village)
         user_info = CustomUser(mobile_number=mobile,first_name=name,district=district,taluku=taluku,village=village)
         user_info.set_password(name)
         user_info.save()
         print("succesfully saved")
-        return render(request,'user_registration.html',{'saved':''})
+        user = authenticate(mobile_number=mobile, password=name)
+        login(request, user)
+        redirect_url = reverse('agriApp:dashboard')
+
+        return redirect(redirect_url)
+        # return render(request,'user_registration.html',{'saved':''})
 
     else:
 
         distinct_values = df['District Name'].unique()
         print(distinct_values)
-        return render(request,'user_registration.html',{"district": distinct_values})
+        return render(request,'user_registration.html',{'district':distinct_values})
 
 
 def fb_post(request):

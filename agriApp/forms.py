@@ -1,6 +1,6 @@
 from django import forms
 from agriApp import models
-from agriApp.models import Vegetables
+
 
 
 class save_vegetable(forms.Form):

@@ -5,6 +5,7 @@
 <meta name="og:url" content="{{request.get_full_path}}"/>
 <meta name="og:description " content="{{post.short_description}}"/>
 <meta name="og:image" content="{{post.banner_path.url}}"/>
+<meta property="og:type" content="website" />
 
 <style>
     .comment_area ol:empty:after {
@@ -14,6 +15,21 @@
         font-style: italic;
     }
 </style>
+<style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+
 {% endblock header %} {% block content %}
 <div class="post-details-title-area bg-overlay clearfix" style="background-image: url({{post.banner_path.url}})">
     <div class="container-fluid h-100">
@@ -21,11 +37,11 @@
             <div class="col-12 col-lg-8">
                 <!-- Post Content -->
                 <div class="post-content">
-                    <p class="tag"><span>{{post.category}}</span></p>
+<!--                    <p class="tag"><span>{{post.category}}</span></p>-->
                     <p class="post-title">{{post.title}}</p>
                     <div class="d-flex align-items-center">
                         <span class="post-date mr-30">{{post.date_created|date:"M d, Y"}}</span>
-                        <span class="post-date">By {{post.user.username}}</span>
+<!--                        <span class="post-date">By {{post.user.username}}</span>-->
                     </div>
                 </div>
             </div>
@@ -39,81 +55,86 @@
         <div class="row justify-content-center">
             <!-- Post Details Content Area -->
             <div class="col-12 col-lg-8">
-                <div class="mb-2">
-                    <img src="{{post.banner_path.url}}" alt="{{post.title}}" class="imagr-fluid w-100">
-                </div>
+<!--                <div class="mb-2">-->
+<!--                    <img src="{{post.banner_path.url}}" alt="{{post.title}}" class="imagr-fluid w-100">-->
+<!--                </div>-->
                 {% if actions %}
                 <div class="mb-3">
                     <a href="{% url 'edit-post' post.id %}" class="btn btn-primary btn-sm rounded-0"><i class="fa fa-edit"></i> Edit Post</a>
                     <button type="button" id="delete-post" class="btn btn-danger btn-sm rounded-0"><i class="fa fa-trash"></i> Delete Post</button>
                 </div>
                 {% endif %}
-                <div class="post-details-content mb-100">{{post.content|safe}}</div>
+                <div class="post-details-content mb-100"><b>Date: {{post.date_created|date:"M d, Y"}}</b><br><b>{{post.content|safe}}</b></div>
+
+    <a href="https://wa.me/?text={{post.title}} https://nammaportal.com{{request.get_full_path}}" target="_blank">
+        <img src="/media/images/share.png" alt="WhatsApp Icon" style="float:right;" class="rounded-3">
+        Share on WhatsApp
+    </a>
 
                 <!-- Comment Area Start -->
-                <div class="comment_area clearfix mb-100">
-                    <h4 class="mb-50">Comments</h4>
+<!--                <div class="comment_area clearfix mb-100">-->
+<!--                    <h4 class="mb-50">Comments</h4>-->
 
-                    <ol>
-                        {% for comment in comments %}
-                        <!-- Single Comment Area -->
-                        <li class="single_comment_area">
-                            <!-- Comment Content -->
-                            <div class="comment-content d-flex">
-                                <!-- Comment Author -->
-                                <div class="comment-author">
-                                    <img src="{% static 'img/ava.jpg' %}" alt="{{comment.name}}">
-                                </div>
-                                <!-- Comment Meta -->
-                                <div class="comment-meta">
-                                    <div class="d-flex">
-                                        <a href="mailto:{{comment.email}}" target="_blank" class="post-author">{{comment.name}}</a>
-                                        <a href="#" class="post-date">{{comment.date_created|date:"M d, Y"}} </a> {% if user.is_superuser %}
-                                        <a href="javascript:void(0)" data-url="{% url 'delete-comment' comment.id %}" class=" text-danger text-sm delete-comment">Delete Comment</a> {% endif %}
-                                    </div>
-                                    <larger class="font-weight-bold">{{comment.subject}}</larger>
-                                    <p>{{comment.message}}</p>
-                                </div>
-                            </div>
-                        </li>
-                        {% endfor %}
-                    </ol>
-                </div>
+<!--                    <ol>-->
+<!--                        {% for comment in comments %}-->
+<!--                        &lt;!&ndash; Single Comment Area &ndash;&gt;-->
+<!--                        <li class="single_comment_area">-->
+<!--                            &lt;!&ndash; Comment Content &ndash;&gt;-->
+<!--                            <div class="comment-content d-flex">-->
+<!--                                &lt;!&ndash; Comment Author &ndash;&gt;-->
+<!--                                <div class="comment-author">-->
+<!--                                    <img src="{% static 'img/ava.jpg' %}" alt="{{comment.name}}">-->
+<!--                                </div>-->
+<!--                                &lt;!&ndash; Comment Meta &ndash;&gt;-->
+<!--                                <div class="comment-meta">-->
+<!--                                    <div class="d-flex">-->
+<!--                                        <a href="mailto:{{comment.email}}" target="_blank" class="post-author">{{comment.name}}</a>-->
+<!--                                        <a href="#" class="post-date">{{comment.date_created|date:"M d, Y"}} </a> {% if user.is_superuser %}-->
+<!--                                        <a href="javascript:void(0)" data-url="{% url 'delete-comment' comment.id %}" class=" text-danger text-sm delete-comment">Delete Comment</a> {% endif %}-->
+<!--                                    </div>-->
+<!--                                    <larger class="font-weight-bold">{{comment.subject}}</larger>-->
+<!--                                    <p>{{comment.message}}</p>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </li>-->
+<!--                        {% endfor %}-->
+<!--                    </ol>-->
+<!--                </div>-->
 
-                <div class="post-a-comment-area mb-30 clearfix">
-                    <h4 class="mb-50">Leave a Comment</h4>
+<!--                <div class="post-a-comment-area mb-30 clearfix">-->
+<!--                    <h4 class="mb-50">Leave a Comment</h4>-->
 
-                    <!-- Reply Form -->
-                    <div class="contact-form-area">
-                        <form action="" id="comment-form" method="post">
-                            {% csrf_token %}
-                            <input type="hidden" name="id" value="">
-                            <input type="hidden" name="post" value="{{post.id}}">
-                            <div class="row">
-                                {% if not user.id %}
-                                <div class="col-12 col-lg-6">
-                                    <input type="text" class="form-control" id="name" name="name" placeholder="Name*">
-                                </div>
-                                <div class="col-12 col-lg-6">
-                                    <input type="email" class="form-control" id="email" name="email" placeholder="Email*">
-                                </div>
-                                {% else %}
-                                <input type="hidden" name="name" value="{{user.first_name}} {{user.last_name}}">
-                                <input type="hidden" name="email" value="{{user.email}}"> {% endif %}
-                                <div class="col-12">
-                                    <input type="text" class="form-control" id="subject" name="subject" placeholder="Subject">
-                                </div>
-                                <div class="col-12">
-                                    <textarea name="message" class="form-control" id="message" name="message" cols="30" rows="10" placeholder="Message"></textarea>
-                                </div>
-                                <div class="col-12">
-                                    <button class="btn newsbox-btn mt-30" type="submit">Submit Comment</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
+<!--                    &lt;!&ndash; Reply Form &ndash;&gt;-->
+<!--                    <div class="contact-form-area">-->
+<!--                        <form action="" id="comment-form" method="post">-->
+<!--                            {% csrf_token %}-->
+<!--                            <input type="hidden" name="id" value="">-->
+<!--                            <input type="hidden" name="post" value="{{post.id}}">-->
+<!--                            <div class="row">-->
+<!--                                {% if not user.id %}-->
+<!--                                <div class="col-12 col-lg-6">-->
+<!--                                    <input type="text" class="form-control" id="name" name="name" placeholder="Name*">-->
+<!--                                </div>-->
+<!--                                <div class="col-12 col-lg-6">-->
+<!--                                    <input type="email" class="form-control" id="email" name="email" placeholder="Email*">-->
+<!--                                </div>-->
+<!--                                {% else %}-->
+<!--                                <input type="hidden" name="name" value="{{user.first_name}} {{user.last_name}}">-->
+<!--                                <input type="hidden" name="email" value="{{user.email}}"> {% endif %}-->
+<!--                                <div class="col-12">-->
+<!--                                    <input type="text" class="form-control" id="subject" name="subject" placeholder="Subject">-->
+<!--                                </div>-->
+<!--                                <div class="col-12">-->
+<!--                                    <textarea name="message" class="form-control" id="message" name="message" cols="30" rows="10" placeholder="Message"></textarea>-->
+<!--                                </div>-->
+<!--                                <div class="col-12">-->
+<!--                                    <button class="btn newsbox-btn mt-30" type="submit">Submit Comment</button>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </form>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
 
             <!-- Sidebar Widget -->
             <div class="col-12 col-sm-9 col-md-6 col-lg-4">

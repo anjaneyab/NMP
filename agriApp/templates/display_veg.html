@@ -1,59 +1,76 @@
+{% extends 'layouts/farm_base.html' %}
+{% block title %}Farmer Dostikisan{% endblock %}
 {% load static %}
 
-<!-- templates/user_information.html -->
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Information</title>
-    <!-- Include Bootstrap CSS -->
-<!--    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet">-->
-</head>
-<body>
-
-<div class="container mt-2">
-    <h4>ರೈತರು ಬೆಳೆಯುತ್ತಿರುವ ಮಾಹಿತಿ ಮತ್ತು ವಿಳಾಸ</h4>
-
-    {% for i in vd %}
-    <div class="card mb-4" style="width: 20rem;">
-
-        <div class="card-body">
-            <div class="row">
-                <div class="col">
-                              <img class="card-img-top" src="/media/{{i.name.image_path}}" alt="Card image cap" height="80px;" width="20px;">
-            <h5 class="card-title"> {{i.name}}</h5>
-
-                </div>
-
-            <div class="col md-3">
-
-
-            <h5 class="card-title"> {{i.user.first_name}} </h5>
-                <p class="card-text">Village: {{i.user.village}}, Mobile: {{i.user.mobile_number}}, District:  {{i.user.district}}</p>
-<!--                <p class="card-text">Mobile: {{i.user.mobile_number}}</p>-->
-
-<!--            <p class="card-text">District:  {{i.user.district}}</p>-->
-            <p class="card-text">Date: {{i.post_date}}</p>
-
-            <!-- Add any other user information fields as needed -->
-
-            <!-- "View" button that links to a view_user page -->
-            <a href="" class="btn btn-primary">View</a>
+{% block content %}
+ <div class="content container-fluid">
+<div id="registered" class="card">
+            <div class="card-header bg-primary text-white">
+                ಈಗಾಗಲೇ ನೋಂದಣಿ ಮಾಡಿರುವ ರೈತರ ಮಾಹಿತಿ /Already registered farmers
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <a href="{% url 'agriApp:display_organic_vegetables' %}"><li class="list-group-item">ತರಕಾರಿ ಬೆಳೆಗಳ ವಿಭಾಗ/Organic Vegetables</li></a>
+                    <a href="{% url 'agriApp:display_fertilizer' %}"><li class="list-group-item">ತಿಪ್ಪೆ, ಕುರಿ, ಏರಿಹುಳು ಗೊಬ್ಬರ ವಿಭಾಗ/ Manure Fertilizer</li></a>
+                    <a href="{% url 'agriApp:display_animal' %}"><li class="list-group-item">ಮೇವು, ನಾಟಿ ಕೋಳಿ ಮಾರಾಟ ವಿಭಾಗ / Animal</li></a>
+                </ul>
             </div>
         </div>
-        </div>
-    </div>
+     <div class="card-header bg-success text-white">
+                ರೈತರು ಬೆಳೆಯುತ್ತಿರುವ ಮಾಹಿತಿ ಮತ್ತು ವಿಳಾಸ
+            </div>
+<div class="container mt-2">
+
+
+    {% if type %}
+    <h4>ರೈತರು ಬೆಳೆಯುತ್ತಿರುವ Organic ಮಾಹಿತಿ ಮತ್ತು ವಿಳಾಸ</h4>
+
+    {% for i in vd %}
+     <!-- Crop Details Section -->
+            <div class="card-body">
+                <table class="table table-hover">
+                    <tbody>
+                     <tr>
+                         <td>
+                             <div class="profile">
+                                 <img src="/media/{{i.name.image_path}}">
+                                 <h5>{{i.name}}</h5>
+                             </div></td>
+                         <td width="70%">
+                             <b>{{i.user.first_name}}</b>
+                <p class="card-text">Village: {{i.user.village}}, Tq:{{i.user.taluku}}, District: {{i.user.district}}</p>
+                <p class="card-text">Mobile: {{i.user.mobile_number}}</p></td>
+                     </tr>
+                    </tbody>
+                </table>
+            </div>
+
     {% endfor %}
+
+    {% else %}
+
+    {% for i in vd %}
+     <div class="card-body">
+                <table class="table table-hover">
+                    <tbody>
+                     <tr>
+                         <td>
+                             <div class="profile">
+                                 <img src="/media/{{i.name.image_path}}">
+                                 <h5>{{i.name}}</h5>
+                             </div></td>
+                         <td width="70%">
+                             <b>{{i.user.first_name}}</b>
+                <p class="card-text">Village: {{i.user.village}}, Tq:{{i.user.taluku}}, District: {{i.user.district}}</p>
+                <p class="card-text">Mobile: {{i.user.mobile_number}}</p></td>
+                     </tr>
+                    </tbody>
+                </table>
+            </div>
+    {% endfor %}
+    {% endif %}
 
 </div>
 
-<!-- Include Bootstrap JS and Popper.js -->
-  <script src="{% static 'js/jquery/jquery-2.2.4.min.js' %}"></script>
-  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
-    <script src="{% static 'js/bootstrap.min.js' %}"></script>
-
-</body>
-</html>
+{% endblock %}

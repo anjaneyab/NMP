@@ -1,0 +1,1 @@
+scp -i C:\path\to\key.pem -r anjaneya@88.222.242.18:/home/anjaneya/nmp/requirements.txt C:\Users\%USERNAME%\Downloads\namma_portal

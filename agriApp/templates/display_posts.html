@@ -1,0 +1,142 @@
+{% extends 'layouts/farm_base.html' %}
+{% block title %}Farmer Dostikisan{% endblock %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Dostikisan</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta content="text/html; charset=iso-8859-2" http-equiv="Content-Type">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+<style>
+.mySlides {display:none;}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Float four columns side by side */
+.column {
+  float: left;
+  width:99%;
+  padding: 0 10px;
+}
+
+/* Remove extra left and right margins, due to padding */
+.row {margin: 0 -5px;}
+
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Responsive columns */
+@media screen and (max-width: 600px) {
+  .column {
+    width: 99%;
+	height:50%;
+
+    display: block;
+    margin-bottom: 20px;
+  }
+}
+
+/* Style the counter cards */
+.card {
+  box-shadow: 0 4px 8px 3px rgba(0, 0, 0, 0.5);
+  padding: 6px;
+
+  text-align: center;
+  background-color: #ffff;
+}
+</style>
+
+
+</head>
+<body>
+
+
+
+
+
+<div class="row">
+  <a href="{% url 'agriApp:dashboard' %}"><div class="column">
+    <div class="card">
+   <table width='99%'>
+	<tr>
+
+	<td width='99%'>
+	<br><br>
+      <p><b><h6 style="color:red;"><u>ರೈತರೇ ನಿಮ್ಮ ಬೆಳೆಗಳನ್ನು  ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ ನೋಂದಣಿ ಮಾಡಿ</u></h6><b></p>
+	</td>
+	</tr>
+	</table>
+
+    </div>
+  </div>
+  </a>
+  </div>
+
+  <b id=""><h5><b><center>ಈಗಾಗಲೇ ನೋಂದಣಿ ಮಾಡಿದ  ರೈತರು</center></h5></a></i></b>
+{% if type %}
+
+
+    {% for i in vd %}
+
+       <div class='row'>
+  <div class='column'>
+    <div class='card'>
+    <table width='100%'>
+	<tr>
+	<td width='20%'>
+      <p><img src='/media/{{i.name.image_path}}' style='width:100px; height:60px;'><br>{{i.name}} (Organic)<br>{{i.user.first_name}}</p>
+	</td>
+	<td width='80%'>
+      <p>Village: {{i.user.village}}, Tq:{{i.user.taluku}}, District: {{i.user.district}}, Mobile: {{i.user.mobile_number}}</p>
+	</td>
+	</tr>
+	</table>
+    </div>
+  </div>
+
+</div>
+	{% endfor %}
+    {% else %}
+    {% for i in vd %}
+
+       <div class='row'>
+  <div class='column'>
+    <div class='card'>
+    <table width='100%'>
+	<tr>
+	<td width='20%'>
+      <p><img src='/media/{{i.name.image_path}}' style='width:100px; height:60px;'><br>{{i.name}}<br>{{i.user.first_name}}</p>
+	</td>
+	<td width='80%'>
+      <p>Village: {{i.user.village}}, Tq:{{i.user.taluku}}, District: {{i.user.district}}, Mobile: {{i.user.mobile_number}}</p>
+	</td>
+	</tr>
+        <tr></tr>
+	</table>
+    </div>
+  </div>
+
+</div>
+	{% endfor %}
+    {% endif %}
+
+
+
+</body>
+</html>
+{% endblock %}
