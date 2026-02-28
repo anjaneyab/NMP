@@ -20,12 +20,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-jfh^t7t0*(iej7ek!a7=-c&2#emaeaq4-&ah-s#@%g0ro5@pb5'
+SECRET_KEY = 'your-real-production-secret'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['nammaportal.com', 'www.nammaportal.com', '88.222.242.18', 'localhost']
+ALLOWED_HOSTS = ['*']
 
 
 
