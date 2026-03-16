@@ -336,6 +336,219 @@ def demo(request):
     print("hi")
     return HttpResponse("hello")
 
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+# from .models import Crops, Category
+
+class CropByCategoryAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, category_name):
+
+        try:
+            category = Category.objects.get(name=category_name)
+        except Category.DoesNotExist:
+            return Response({"error": "Category not found"}, status=404)
+
+        crops = Crops.objects.filter(category=category)
+
+        data = []
+
+        for crop in crops:
+            data.append({
+                "id": crop.id,
+                "name": crop.name,
+                "category": crop.category.name,
+                "image": crop.image_path.url if crop.image_path else None,
+                "status": crop.get_status_display()
+            })
+
+        return Response(data)
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticated
+# from .models import Veg_Horti
+from agriApp.serializers import VegHortiSerializer, AnimalSerializer, GobbarSerializer, NurserySerializer
+
+
+class VegHortiListAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        query = Veg_Horti.objects.all().order_by('-post_date')
+
+        data = []
+
+        for i in query:
+            print(i.id, i.name, i.user.first_name, i.user.mobile_number,
+                  i.user.village, i.name.image_path, i.post_date)
+
+            data.append({
+                "id": i.id,
+                "crop_name": i.name.name,
+                "crop_image": i.name.image_path.url if i.name.image_path else None,
+                "user_mobile": i.user.mobile_number,
+                "user_name": i.user.first_name,
+                "village": i.user.village,
+                "acre": i.acre,
+                "organic": i.organic,
+                "post_date": i.post_date
+            })
+
+        return Response(data)
+
+
+
+class VegHortiCreateAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+
+        serializer = VegHortiSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save(user=request.user)
+            return Response(serializer.data)
+
+        return Response(serializer.errors)
+
+class AnimalListAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        query = Animal.objects.all().order_by('-post_date')
+
+        data = []
+
+        for i in query:
+            print(i.id, i.name, i.user.first_name, i.user.mobile_number,
+                  i.user.village, i.name.image_path, i.post_date)
+
+            data.append({
+                "id": i.id,
+                "crop_name": i.name.name,
+                "crop_image": i.name.image_path.url if i.name.image_path else None,
+                "user_mobile": i.user.mobile_number,
+                "user_name": i.user.first_name,
+                "village": i.user.village,
+                "post_date": i.post_date
+            })
+
+        return Response(data)
+
+
+
+
+class AnimalCreateAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+
+        serializer = AnimalSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save(user=request.user)
+            return Response(serializer.data)
+
+        return Response(serializer.errors)
+
+
+class NurseryListAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        query = Nursery.objects.all().order_by('-post_date')
+
+        data = []
+
+        for i in query:
+            print(i.id, i.name, i.user.first_name, i.user.mobile_number,
+                  i.user.village, i.name.image_path, i.post_date)
+
+            data.append({
+                "id": i.id,
+                "crop_name": i.name.name,
+                "crop_image": i.name.image_path.url if i.name.image_path else None,
+                "user_mobile": i.user.mobile_number,
+                "user_name": i.user.first_name,
+                "village": i.user.village,
+                "post_date": i.post_date
+            })
+
+        return Response(data)
+
+
+
+
+class NurseryCreateAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+
+        serializer = NurserySerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save(user=request.user)
+            return Response(serializer.data)
+
+        return Response(serializer.errors)
+
+class GobbarListAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        query = Gobbar.objects.all().order_by('-post_date')
+
+        data = []
+
+        for i in query:
+            print(i.id, i.name, i.user.first_name, i.user.mobile_number,
+                  i.user.village, i.name.image_path, i.post_date)
+
+            data.append({
+                "id": i.id,
+                "crop_name": i.name.name,
+                "crop_image": i.name.image_path.url if i.name.image_path else None,
+                "user_mobile": i.user.mobile_number,
+                "user_name": i.user.first_name,
+                "village": i.user.village,
+                "post_date": i.post_date
+            })
+
+        return Response(data)
+
+
+
+
+class GobbarCreateAPI(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+
+        serializer = GobbarSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save(user=request.user)
+            return Response(serializer.data)
+
+        return Response(serializer.errors)
+
+
 
 
 

@@ -26,6 +26,19 @@ urlpatterns = [
     path('post_demands/',views.post_demands, name='post_demands'),
     path('display_demands/',views.display_demands, name='display_demands'),
 
+    path('api/crops/<str:category_name>/', views.CropByCategoryAPI.as_view(), name='crops_by_category'),
+     path('api/veg-horti/list/', views.VegHortiListAPI.as_view()),
+    path('api/veg-horti/create/', views.VegHortiCreateAPI.as_view()),
+
+    path('api/animal/list/', views.AnimalListAPI.as_view()),
+    path('api/animal/create/', views.AnimalCreateAPI.as_view()),
+
+    path('api/nursery/list/', views.NurseryListAPI.as_view()),
+    path('api/nursery/create/', views.NurseryCreateAPI.as_view()),
+
+    path('api/gobbar/list/', views.GobbarListAPI.as_view()),
+    path('api/gobbar/create/', views.GobbarCreateAPI.as_view()),
+
 
 
     path('demo/',views.demo,name='demo')

@@ -8,6 +8,14 @@ from django.shortcuts import redirect
 
 from namma_app.models import CustomUser
 
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from django.contrib.auth import authenticate
+from rest_framework_simplejwt.tokens import RefreshToken
+
+from namma_app.serializers import AndroidRegisterSerializer
+
 df = pd.read_excel('static/villages.xlsx')
 # Create your views here.
 def load_district(request):
@@ -88,6 +96,48 @@ def registration(request):
         distinct_values = df['District Name'].unique()
         print(distinct_values)
         return render(request,'user_registration.html',{'district':distinct_values})
+    
+class AndroidRegisterAPI(APIView):
+
+    def post(self, request):
+
+        name = request.data.get("first_name")
+        mobile = request.data.get("mobile_number")
+        district = request.data.get("district")
+        taluku = request.data.get("taluku")
+        village = request.data.get("village")
+        print("data:",request.data)
+
+        user = CustomUser.objects.filter(mobile_number=mobile).first()
+
+        if user:
+            return Response(
+                {"error": "mobile already exists"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        print("userinfo:", name, mobile, district, taluku, village)
+
+        user = CustomUser(
+            mobile_number=mobile,
+            first_name=name,
+            district=district,
+            taluku=taluku,
+            village=village
+        )
+
+        user.set_password(name)
+        user.save()
+
+        user = authenticate(mobile_number=mobile, password=name)
+
+        refresh = RefreshToken.for_user(user)
+
+        return Response({
+            "message": "successfully registered",
+            "access": str(refresh.access_token),
+            "refresh": str(refresh)
+        })
 
 
 def fb_post(request):

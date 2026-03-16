@@ -6,6 +6,11 @@ from django.views.generic.base import RedirectView
 
 from django.conf import settings
 from django.conf.urls.static import static
+
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
 context = views.context_data()
 urlpatterns = [
     path('', views.home, name="home-page"),
@@ -39,4 +44,11 @@ urlpatterns = [
     path('contact', views.contact, name='contact'),
     path('privacy', views.privacy, name='privacy'),
     path('about', views.about, name='about'),
+
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/home/', views.home_api, name='home_api'),
+    path('api/post/<int:pk>/', views.view_post_api, name='view_post_api'),
+    path('api/save-token/', views.save_fcm_token),
+    path('api/notify-all/', views.notify_all_users),
 ]+ static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)

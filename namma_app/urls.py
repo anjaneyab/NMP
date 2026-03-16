@@ -14,6 +14,7 @@ urlpatterns = [
     path('villages/', views.load_villages, name='villages'),
 
     path('',views.registration,name='registration'),
+    path("android_register/", views.AndroidRegisterAPI.as_view(), name="android_register"),
     path('fb_post/',views.fb_post,name='fb_post'),
     path('fb/',views.fb,name='fb')
 

@@ -17,7 +17,7 @@ import json
 from matplotlib import pyplot as plt
 
 from NewsApp import models, forms
-from NewsApp.models import Post, Category
+from NewsApp.models import Post, Category, DeviceToken
 from agriApp.models import Crops, Crop_apmc_rate
 from namma_app.models import CustomUser
 from django.utils import timezone
@@ -47,6 +47,166 @@ def home(request):
     context['latest_bottom'] = posts[2:12]
     print(posts)
     return render(request, 'home.html', context)
+
+
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def home_api(request):
+
+    posts = Post.objects.filter(status=1).order_by('-date_created')
+    print(posts)
+
+    latest_top = posts[:2]
+    latest_bottom = posts[2:12]
+
+    top_posts = []
+    bottom_posts = []
+
+    for i in latest_top:
+        print(i.id, i.title, i.banner_path.url)
+        top_posts.append({
+            "id": i.id,
+            "title": i.title,
+            "image": i.banner_path.url if i.banner_path else None,
+            "date_created": i.date_created
+        })
+
+    for i in latest_bottom:
+        bottom_posts.append({
+            "id": i.id,
+            "title": i.title,
+            "image": i.banner_path.url if i.banner_path else None,
+            "date_created": i.date_created
+        })
+
+    data = {
+        "page": "home",
+        "page_title": "Home",
+        "latest_top": top_posts,
+        "latest_bottom": bottom_posts
+    }
+
+    return Response(data)
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def view_post_api(request, pk):
+    print("id:",pk)
+
+    try:
+        post = models.Post.objects.get(id=pk)
+        print(post)
+    except models.Post.DoesNotExist:
+        return Response({"error": "Post not found"}, status=404)
+
+    # increase view count
+    post.views_count += 1
+    post.save()
+
+    # post details
+    post_data = {
+        "id": post.id,
+        "title": post.title,
+        "content": post.content,
+        "image": post.banner_path.url if post.banner_path else None,
+        "views_count": post.views_count,
+        "date_created": post.date_created,
+        "author": post.user.first_name
+    }
+    print(post_data)
+    # latest posts
+    latest_posts = models.Post.objects.exclude(id=pk).filter(status=1).order_by('-date_created')[:10]
+    print(latest_posts)
+    latest_data = []
+
+    for i in latest_posts:
+        latest_data.append({
+            "id": i.id,
+            "title": i.title,
+            "image": i.banner_path.url if i.banner_path else None,
+            "date_created": i.date_created
+        })
+
+    # comments
+    comments = models.Comment.objects.filter(post=post)
+
+    comment_data = []
+
+    for c in comments:
+        comment_data.append({
+            "id": c.id,
+            "user": c.user.first_name,
+            "comment": c.comment,
+            "date_created": c.date_created
+        })
+
+    data = {
+        "page": "post",
+        "page_title": post.title,
+        "post": post_data,
+        "latest": latest_data,
+        "comments": comment_data
+    }
+
+    return Response(data)
+
+@api_view(['POST'])
+def save_fcm_token(request):
+
+    user = request.user
+    token = request.data.get("token")
+
+    if not token:
+        return Response({"error": "Token required"}, status=400)
+
+    DeviceToken.objects.update_or_create(
+        user=user,
+        token=token
+    )
+
+    return Response({
+        "status": True,
+        "message": "Welcome.."
+    })
+
+
+
+@api_view(['POST'])
+def create_post(request):
+
+    title = request.data.get("title")
+    content = request.data.get("content")
+    image = request.data.get("image")
+
+    post = Post.objects.create(
+        title=title,
+        content=content,
+        image=image,
+        user=request.user
+    )
+
+    image_url = request.build_absolute_uri(post.image.url) if post.image else None
+
+    tokens = list(DeviceToken.objects.values_list("token", flat=True))
+
+    send_notification(
+        tokens,
+        "New Post Available",
+        post.title,
+        image_url
+    )
+
+    return Response({
+        "status": True,
+        "message": "Post created and notification sent"
+    })
+
 
 #login
 def login_user(request):
