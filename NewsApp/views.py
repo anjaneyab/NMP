@@ -169,43 +169,36 @@ def save_fcm_token(request):
         user=user,
         token=token
     )
-
+    print("Token is created")
     return Response({
         "status": True,
         "message": "Welcome.."
     })
 
 
+import firebase_admin.messaging
+import firebase_admin.messaging
+from .models import DeviceToken
 
-@api_view(['POST'])
-def create_post(request):
+def send_push_notification(title, body, image_url=None):
+    tokens = list(DeviceToken.objects.values_list('token', flat=True))
 
-    title = request.data.get("title")
-    content = request.data.get("content")
-    image = request.data.get("image")
+    if not tokens:
+        return
 
-    post = Post.objects.create(
+    notification = firebase_admin.messaging.Notification(
         title=title,
-        content=content,
-        image=image,
-        user=request.user
+        body=body,
+        image=image_url  # 👈 image URL here
     )
 
-    image_url = request.build_absolute_uri(post.image.url) if post.image else None
-
-    tokens = list(DeviceToken.objects.values_list("token", flat=True))
-
-    send_notification(
-        tokens,
-        "New Post Available",
-        post.title,
-        image_url
+    message = firebase_admin.messaging.MulticastMessage(
+        notification=notification,
+        tokens=tokens,
     )
 
-    return Response({
-        "status": True,
-        "message": "Post created and notification sent"
-    })
+    response = firebase_admin.messaging.send_multicast(message)
+    print("Success:", response.success_count)
 
 
 #login
@@ -359,6 +352,11 @@ def save_post(request):
             resp['id'] = postID
             resp['status'] = 'success'
             messages.success(request, "Post has been saved successfully.")
+            send_push_notification(
+            title="New Post",
+            body=post.title,
+            image_url=post.banner_path.url if post.banner_path else None
+        )
         else:
             for field in form:
                 for error in field.errors:
